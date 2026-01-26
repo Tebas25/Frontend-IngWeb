@@ -2,7 +2,7 @@ import axios from "axios";
 import type { ReturnSeasons, Season } from "../admin";
 import type  {AssingSchedule}  from "./schedule";
 
-const API_BASE = "https://tomas-be.totemdev.pro/admin/horario";
+const API_BASE = `${import.meta.env.VITE_API_BASE_URL}/admin/horario`;
 
 export const fetchGetAllSeasons = async (): Promise<ReturnSeasons[]> => {
     try {

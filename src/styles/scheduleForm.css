@@ -1,0 +1,165 @@
+/* --- ESTRUCTURA GENERAL --- */
+.schedule-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-section {
+    background-color: #ffffff;
+    border-radius: 12px; /* Más redondeado el contenedor */
+    padding: 2rem;       /* Más espacio interno */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* Sombra suave */
+    border: 1px solid #f1f5f9;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid #f8fafc;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    color: #1e293b;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.header-icon {
+    color: #eab308;
+    margin-right: 0.75rem;
+    font-size: 1.4rem;
+}
+
+/* --- GRID SYSTEM --- */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem; /* Más espacio entre campos */
+}
+
+@media (min-width: 768px) {
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .schedule-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .schedule-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* --- ESTILOS DE LOS INPUTS (Aquí está la magia) --- */
+.field-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.field-label {
+    font-weight: 600;
+    color: #475569;
+    font-size: 0.95rem;
+    margin-left: 0.25rem; /* Pequeño ajuste visual */
+    text-transform: capitalize;
+}
+
+/* 1. Forzar ancho completo */
+.full-width {
+    width: 100% !important;
+}
+
+/* 2. Estilizar los inputs de PrimeReact para que sean redondos y grandes */
+.schedule-form .p-inputtext {
+    border-radius: 10px !important;  /* Borde muy redondeado */
+    padding: 0.8rem 1rem !important; /* Más altos (padding interno) */
+    border-color: #cbd5e1;
+    font-size: 1rem;
+    width: 100%;
+}
+
+.schedule-form .p-inputtext:enabled:hover {
+    border-color: #eab308; /* Amarillo al pasar el mouse */
+}
+
+.schedule-form .p-inputtext:enabled:focus {
+    box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.2); /* Sombra amarilla al escribir */
+    border-color: #eab308;
+}
+
+/* Ajuste específico para el contenedor del Calendario */
+.schedule-form .p-calendar {
+    width: 100%;
+}
+
+/* --- ARREGLO DEL CALENDARIO FLOTANTE (POPUP) --- */
+/* Esto arregla que se vea transparente y feo */
+body .p-datepicker {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 12px !important;
+    padding: 0.5rem;
+}
+
+/* Header del calendario (donde dice el mes) */
+body .p-datepicker .p-datepicker-header {
+    background-color: #fff !important;
+    border-bottom: 1px solid #f1f5f9;
+    padding: 0.5rem;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+body .p-datepicker table td > span {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%; /* Días redondos */
+}
+
+/* El día seleccionado en amarillo */
+body .p-datepicker table td > span.p-highlight {
+    background-color: #eab308 !important;
+    color: #1e293b !important;
+}
+
+/* --- BOTONES --- */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.btn-primary {
+    background-color: #eab308 !important;
+    border-color: #eab308 !important;
+    color: #1e293b !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    padding: 0.75rem 1.5rem !important;
+}
+
+.btn-primary:hover {
+    background-color: #ca8a04 !important;
+    border-color: #ca8a04 !important;
+}
+
+.btn-secondary {
+    color: #64748b !important;
+    font-weight: 600 !important;
+}

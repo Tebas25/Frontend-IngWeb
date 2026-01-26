@@ -1,0 +1,258 @@
+/* src/styles/homePage.css */
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.dashboard-container {
+    padding: 2rem;
+    background-color: #f8fafc; /* Gris muy suave de fondo */
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --- SECCIÓN DE FILTROS --- */
+.filters-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-wrap: wrap; /* Para móviles */
+    gap: 1.5rem;
+    align-items: flex-end;
+    border: 1px solid #e2e8f0;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 200px; /* Evita que se aplasten */
+}
+
+.filter-label {
+    font-weight: 600;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.search-btn {
+    background-color: #eab308 !important; /* Amarillo */
+    border-color: #eab308 !important;
+    color: #1e293b !important;
+    font-weight: 700 !important;
+    padding: 0.8rem 2rem !important;
+    height: 48px; /* Altura igual a los inputs */
+}
+
+/* --- TARJETA DEL GANADOR (TOP 1) --- */
+.winner-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 3rem;
+}
+
+.winner-card {
+    background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%); /* Degradado sutil cálido */
+    border: 2px solid #fcd34d; /* Borde dorado */
+    border-radius: 16px;
+    padding: 0; /* El padding lo manejan los hijos */
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 10px 25px -5px rgba(234, 179, 8, 0.15); /* Sombra dorada */
+    position: relative;
+    overflow: hidden;
+}
+
+.winner-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: #eab308;
+    color: #1e293b;
+    font-weight: 800;
+    padding: 0.5rem 1.5rem;
+    border-bottom-left-radius: 16px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.winner-content {
+    padding: 2.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.winner-avatar {
+    width: 100px !important;
+    height: 100px !important;
+    font-size: 2.5rem !important;
+    background-color: #fde047 !important; /* Amarillo vibrante */
+    color: #854d0e !important;
+    margin-bottom: 1rem;
+    border: 4px solid white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.winner-name {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0;
+}
+
+.winner-score {
+    color: #d97706;
+    font-weight: 600;
+    margin-top: 0.25rem;
+    font-size: 1.1rem;
+}
+
+.winner-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.6);
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.stat-value.money {
+    color: #16a34a; /* Verde dinero */
+}
+
+/* --- GRILLA DE EMPLEADOS (TOP 2-5) --- */
+.honor-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 1.5rem;
+    border-left: 5px solid #eab308;
+    padding-left: 1rem;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Móvil: 1 columna */
+    gap: 1.5rem;
+}
+
+/* Responsive: Tablet (2 columnas) */
+@media (min-width: 640px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Responsive: Desktop (4 columnas) */
+@media (min-width: 1024px) {
+    .cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.employee-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.employee-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    border-color: #fcd34d;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.rank-tag {
+    background-color: #f1f5f9;
+    color: #64748b;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.card-name {
+    font-weight: 700;
+    color: #334155;
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+.card-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-top: 1px dashed #e2e8f0;
+    padding-top: 1rem;
+    margin-top: auto; /* Empuja esto al fondo */
+}
+
+.card-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+.card-row span:first-child {
+    color: #64748b;
+}
+
+.card-row span:last-child {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.filter-group .p-dropdown,
+.filter-group .p-inputnumber, 
+.filter-group .p-inputnumber-input {
+    width: 100% !important;
+}
+
+/* Arreglar la alineación del texto dentro del dropdown */
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item {
+    padding: 0.75rem 1rem !important;
+    font-size: 0.95rem;
+}
+
+/* Opcional: Para que coincida con el estilo de tus inputs del formulario anterior */
+.p-dropdown {
+    border-radius: 8px !important;
+    border-color: #cbd5e1 !important;
+}

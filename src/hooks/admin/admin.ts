@@ -34,3 +34,24 @@ export interface NewUser {
     email: string;
     password: string;
 }
+export interface OutstandingEmployeesRequest {
+    Ano?: number; 
+    Mes?: number; 
+}
+export interface CompleteReport {
+    Ano: number;
+    Mes: number;
+    Nombre: string;          
+    Apellido: string;        
+    Horas_trabajadas: number; 
+    Horas_Extra: number;
+    Horas_Faltas: number;
+    Faltas: number;
+    Sueldo_mensual: number;
+    Score: number
+}
+export interface OutstandingEmployeesResponse {
+    Ano: number;
+    Mes: number;
+    Empleados: CompleteReport[];
+}

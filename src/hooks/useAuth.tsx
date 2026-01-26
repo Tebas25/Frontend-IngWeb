@@ -1,4 +1,6 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
+import Cookies from "js-cookie"; 
+import axios from "axios";
 
 interface AuthContextType {
   isAuthenticated: boolean;
@@ -11,34 +13,45 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [loading, setLoading] = useState(true); 
+  const [loading, setLoading] = useState(true);
+  axios.defaults.withCredentials = true;
 
-  useEffect(() => {
-    const user = localStorage.getItem("user");
-    if (user) {
-      setIsAuthenticated(true);
-    }
-    setLoading(false); 
+  useEffect(() => {    
+    const checkSession = async () => {
+        try {
+            const token = Cookies.get("access_token");
+            if (token) {
+                setIsAuthenticated(true);
+            }
+        } catch (error) {
+            setIsAuthenticated(false);
+        } finally {
+            setLoading(false);
+        }
+    };
+    
+    checkSession();
   }, []);
 
   const login = async (email: string, password: string): Promise<boolean> => {
     try {
-      const response = await fetch("https://tomas-be.totemdev.pro/login/read-user", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
+      const url = `${import.meta.env.VITE_API_BASE_URL}/login/read-user`;
 
-      const data = await response.json();
+      const response = await axios.post(url, 
+        { email, password }, 
+        { withCredentials: true } 
+      );
 
-      if (data.email && data.username) {
-        localStorage.setItem("user", JSON.stringify(data));
+      if (response.status === 200) {
+        if (response.data.username) {
+            localStorage.setItem("user", JSON.stringify({ username: response.data.username }));
+        }
+
         setIsAuthenticated(true);
         return true;
-      } else {
-        setIsAuthenticated(false);
-        return false;
       }
+      
+      return false;
     } catch (error) {
       console.error("Error al iniciar sesión", error);
       setIsAuthenticated(false);
@@ -46,8 +59,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const logout = () => {
-    localStorage.removeItem("user");
+  const logout = () => {    
+    console.log("Borrar cookies")
+    
+    Cookies.remove("access_token");
+    // localStorage.removeItem("user");
     setIsAuthenticated(false);
   };
 
