@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-ingweb
+  labels:
+    app: frontend-ingweb
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend-ingweb
+  template:
+    metadata:
+      labels:
+        app: frontend-ingweb
+    spec:
+      containers:
+        - name: frontend
+          image: frontend-ingweb:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
