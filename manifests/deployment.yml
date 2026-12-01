@@ -5,7 +5,7 @@ metadata:
   labels:
     app: frontend-ingweb
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: frontend-ingweb
