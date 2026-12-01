@@ -10,7 +10,7 @@ spec:
   behavior:
     scaleDown:
       stabilizationWindowSeconds: 60
-  minReplicas: 2
+  minReplicas: 3
   maxReplicas: 5
   metrics:
     - type: Resource
